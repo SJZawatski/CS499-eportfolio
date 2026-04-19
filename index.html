@@ -19,11 +19,11 @@
       --muted: #7a7a9a;
       --green: #6fcf97;
     }
-
+ 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
+ 
     html { scroll-behavior: smooth; }
-
+ 
     body {
       background: var(--bg);
       color: var(--text);
@@ -32,7 +32,7 @@
       line-height: 1.7;
       overflow-x: hidden;
     }
-
+ 
     /* NOISE OVERLAY */
     body::before {
       content: '';
@@ -43,7 +43,7 @@
       z-index: 999;
       opacity: 0.4;
     }
-
+ 
     /* NAV */
     nav {
       position: fixed;
@@ -59,7 +59,7 @@
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
-
+ 
     .nav-logo {
       font-family: 'DM Mono', monospace;
       font-size: 0.85rem;
@@ -67,13 +67,13 @@
       letter-spacing: 0.1em;
       text-decoration: none;
     }
-
+ 
     .nav-links {
       display: flex;
       gap: 2rem;
       list-style: none;
     }
-
+ 
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
@@ -81,9 +81,9 @@
       letter-spacing: 0.05em;
       transition: color 0.2s;
     }
-
+ 
     .nav-links a:hover { color: var(--text); }
-
+ 
     /* HERO */
     .hero {
       min-height: 100vh;
@@ -93,7 +93,7 @@
       position: relative;
       overflow: hidden;
     }
-
+ 
     .hero-bg-glow {
       position: absolute;
       width: 800px;
@@ -104,14 +104,14 @@
       right: -200px;
       pointer-events: none;
     }
-
+ 
     .hero-left {
       display: flex;
       flex-direction: column;
       justify-content: center;
       padding: 5rem 3rem 5rem 6rem;
     }
-
+ 
     .hero-tag {
       font-family: 'DM Mono', monospace;
       font-size: 0.75rem;
@@ -120,7 +120,7 @@
       text-transform: uppercase;
       margin-bottom: 1.5rem;
     }
-
+ 
     h1 {
       font-family: 'DM Serif Display', serif;
       font-size: clamp(3rem, 5vw, 5rem);
@@ -128,12 +128,12 @@
       margin-bottom: 1.5rem;
       color: var(--text);
     }
-
+ 
     h1 em {
       font-style: italic;
       color: var(--accent);
     }
-
+ 
     .hero-desc {
       font-size: 1.05rem;
       color: var(--muted);
@@ -141,13 +141,13 @@
       margin-bottom: 3rem;
       line-height: 1.8;
     }
-
+ 
     .hero-cta {
       display: flex;
       gap: 1rem;
       flex-wrap: wrap;
     }
-
+ 
     .btn-primary {
       background: var(--accent);
       color: #0a0a0f;
@@ -159,9 +159,9 @@
       letter-spacing: 0.05em;
       transition: opacity 0.2s;
     }
-
+ 
     .btn-primary:hover { opacity: 0.85; }
-
+ 
     .btn-ghost {
       border: 1px solid var(--border);
       color: var(--muted);
@@ -172,16 +172,16 @@
       letter-spacing: 0.05em;
       transition: border-color 0.2s, color 0.2s;
     }
-
+ 
     .btn-ghost:hover { border-color: var(--muted); color: var(--text); }
-
+ 
     .hero-right {
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 5rem 4rem;
     }
-
+ 
     .hero-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -190,7 +190,7 @@
       width: 100%;
       max-width: 380px;
     }
-
+ 
     .hero-card-title {
       font-family: 'DM Mono', monospace;
       font-size: 0.7rem;
@@ -199,7 +199,7 @@
       text-transform: uppercase;
       margin-bottom: 1.5rem;
     }
-
+ 
     .stat-row {
       display: flex;
       justify-content: space-between;
@@ -207,27 +207,27 @@
       padding: 0.85rem 0;
       border-bottom: 1px solid var(--border);
     }
-
+ 
     .stat-row:last-child { border-bottom: none; }
-
+ 
     .stat-label {
       font-size: 0.8rem;
       color: var(--muted);
     }
-
+ 
     .stat-value {
       font-family: 'DM Mono', monospace;
       font-size: 0.85rem;
       color: var(--accent);
     }
-
+ 
     /* MAIN SECTIONS */
     section {
       padding: 6rem 6rem;
       max-width: 1200px;
       margin: 0 auto;
     }
-
+ 
     .section-label {
       font-family: 'DM Mono', monospace;
       font-size: 0.7rem;
@@ -236,21 +236,21 @@
       text-transform: uppercase;
       margin-bottom: 1rem;
     }
-
+ 
     h2 {
       font-family: 'DM Serif Display', serif;
       font-size: clamp(2rem, 3.5vw, 3rem);
       line-height: 1.1;
       margin-bottom: 1.5rem;
     }
-
+ 
     .section-divider {
       width: 100%;
       height: 1px;
       background: var(--border);
       margin-bottom: 4rem;
     }
-
+ 
     /* SELF ASSESSMENT */
     .assessment-grid {
       display: grid;
@@ -258,32 +258,32 @@
       gap: 4rem;
       margin-top: 3rem;
     }
-
+ 
     .assessment-text p {
       color: var(--muted);
       margin-bottom: 1.5rem;
       font-size: 0.95rem;
       line-height: 1.9;
     }
-
+ 
     .assessment-text p strong {
       color: var(--text);
       font-weight: 500;
     }
-
+ 
     .skills-sidebar {
       display: flex;
       flex-direction: column;
       gap: 1.5rem;
     }
-
+ 
     .skill-block {
       background: var(--surface);
       border: 1px solid var(--border);
       border-left: 3px solid var(--accent);
       padding: 1.25rem 1.5rem;
     }
-
+ 
     .skill-block h4 {
       font-family: 'DM Mono', monospace;
       font-size: 0.75rem;
@@ -291,13 +291,13 @@
       letter-spacing: 0.1em;
       margin-bottom: 0.5rem;
     }
-
+ 
     .skill-block p {
       font-size: 0.85rem;
       color: var(--muted);
       line-height: 1.7;
     }
-
+ 
     /* ARTIFACTS */
     #artifacts {
       background: var(--surface);
@@ -306,18 +306,18 @@
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
-
+ 
     #artifacts > * {
       max-width: 1200px;
       margin-left: auto;
       margin-right: auto;
     }
-
+ 
     .artifacts-intro {
       max-width: 1200px;
       margin: 0 auto 4rem;
     }
-
+ 
     .artifacts-grid {
       max-width: 1200px;
       margin: 0 auto;
@@ -325,7 +325,7 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem;
     }
-
+ 
     .artifact-card {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -336,12 +336,12 @@
       transition: border-color 0.2s, transform 0.2s;
       position: relative;
     }
-
+ 
     .artifact-card:hover {
       border-color: var(--accent);
       transform: translateY(-2px);
     }
-
+ 
     .artifact-num {
       font-family: 'DM Mono', monospace;
       font-size: 0.7rem;
@@ -349,27 +349,27 @@
       letter-spacing: 0.15em;
       margin-bottom: 1rem;
     }
-
+ 
     .artifact-card h3 {
       font-family: 'DM Serif Display', serif;
       font-size: 1.35rem;
       margin-bottom: 0.75rem;
       color: var(--text);
     }
-
+ 
     .artifact-card p {
       font-size: 0.85rem;
       color: var(--muted);
       line-height: 1.7;
       margin-bottom: 1.5rem;
     }
-
+ 
     .artifact-tags {
       display: flex;
       gap: 0.5rem;
       flex-wrap: wrap;
     }
-
+ 
     .tag {
       font-family: 'DM Mono', monospace;
       font-size: 0.65rem;
@@ -379,7 +379,7 @@
       border-radius: 2px;
       letter-spacing: 0.05em;
     }
-
+ 
     .arrow {
       position: absolute;
       top: 1.5rem;
@@ -388,9 +388,9 @@
       font-size: 1.2rem;
       transition: color 0.2s;
     }
-
+ 
     .artifact-card:hover .arrow { color: var(--accent); }
-
+ 
     /* CODE REVIEW */
     .code-review-block {
       background: var(--surface2);
@@ -402,19 +402,19 @@
       align-items: center;
       margin-top: 3rem;
     }
-
+ 
     .code-review-block h3 {
       font-family: 'DM Serif Display', serif;
       font-size: 1.5rem;
       margin-bottom: 0.75rem;
     }
-
+ 
     .code-review-block p {
       color: var(--muted);
       font-size: 0.9rem;
       line-height: 1.8;
     }
-
+ 
     .video-placeholder {
       width: 200px;
       height: 120px;
@@ -433,9 +433,9 @@
       text-decoration: none;
       transition: border-color 0.2s;
     }
-
+ 
     .video-placeholder:hover { border-color: var(--accent); color: var(--accent); }
-
+ 
     .play-icon {
       width: 36px;
       height: 36px;
@@ -446,7 +446,7 @@
       justify-content: center;
       font-size: 0.8rem;
     }
-
+ 
     /* FOOTER */
     footer {
       border-top: 1px solid var(--border);
@@ -455,18 +455,18 @@
       justify-content: space-between;
       align-items: center;
     }
-
+ 
     footer p {
       font-size: 0.8rem;
       color: var(--muted);
       font-family: 'DM Mono', monospace;
     }
-
+ 
     .footer-links {
       display: flex;
       gap: 2rem;
     }
-
+ 
     .footer-links a {
       color: var(--muted);
       text-decoration: none;
@@ -474,30 +474,30 @@
       font-family: 'DM Mono', monospace;
       transition: color 0.2s;
     }
-
+ 
     .footer-links a:hover { color: var(--accent); }
-
+ 
     /* FADE IN */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
+ 
     .hero-left > * {
       animation: fadeUp 0.6s ease forwards;
       opacity: 0;
     }
-
+ 
     .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
     .hero-left > *:nth-child(2) { animation-delay: 0.2s; }
     .hero-left > *:nth-child(3) { animation-delay: 0.3s; }
     .hero-left > *:nth-child(4) { animation-delay: 0.4s; }
-
+ 
     .hero-right {
       animation: fadeUp 0.6s ease 0.5s forwards;
       opacity: 0;
     }
-
+ 
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; }
       .hero-left { padding: 5rem 2rem 2rem; }
@@ -514,7 +514,7 @@
   </style>
 </head>
 <body>
-
+ 
   <nav>
     <a class="nav-logo" href="index.html">SZ_PORTFOLIO</a>
     <ul class="nav-links">
@@ -524,7 +524,7 @@
       <li><a href="https://github.com/StephenZawatski" target="_blank">GitHub ↗</a></li>
     </ul>
   </nav>
-
+ 
   <!-- HERO -->
   <div class="hero">
     <div class="hero-bg-glow"></div>
@@ -571,13 +571,13 @@
       </div>
     </div>
   </div>
-
+ 
   <!-- PROFESSIONAL SELF-ASSESSMENT -->
   <section id="about">
     <p class="section-label">01 &nbsp;/&nbsp; Professional Self-Assessment</p>
     <div class="section-divider"></div>
     <h2>Shaping a Career<br />in Software Engineering</h2>
-
+ 
     <div class="assessment-grid">
       <div class="assessment-text">
         <p>
@@ -633,7 +633,7 @@
           a complete story of a developer who understands the full stack.
         </p>
       </div>
-
+ 
       <div class="skills-sidebar">
         <div class="skill-block">
           <h4>Collaboration</h4>
@@ -662,7 +662,7 @@
       </div>
     </div>
   </section>
-
+ 
   <!-- ARTIFACTS -->
   <div id="artifacts">
     <div class="artifacts-intro">
@@ -675,7 +675,7 @@
         in a separate CS competency area while building on the same codebase.
       </p>
     </div>
-
+ 
     <div class="artifacts-grid">
       <a href="enhancement1.html" class="artifact-card">
         <span class="arrow">→</span>
@@ -688,7 +688,7 @@
           <span class="tag">Component Design</span>
         </div>
       </a>
-
+ 
       <a href="enhancement2.html" class="artifact-card">
         <span class="arrow">→</span>
         <p class="artifact-num">Enhancement 02 &nbsp;/&nbsp; Algorithms & Data Structures</p>
@@ -700,7 +700,7 @@
           <span class="tag">TypeScript</span>
         </div>
       </a>
-
+ 
       <a href="enhancement3.html" class="artifact-card">
         <span class="arrow">→</span>
         <p class="artifact-num">Enhancement 03 &nbsp;/&nbsp; Databases</p>
@@ -714,7 +714,7 @@
       </a>
     </div>
   </div>
-
+ 
   <!-- CODE REVIEW -->
   <section id="code-review">
     <p class="section-label">03 &nbsp;/&nbsp; Code Review</p>
@@ -741,7 +741,7 @@
       </a>
     </div>
   </section>
-
+ 
   <!-- FOOTER -->
   <footer>
     <p>© 2026 &nbsp;·&nbsp; Stephen Zawatski &nbsp;·&nbsp; CS 499 ePortfolio</p>
@@ -753,6 +753,6 @@
       <a href="https://github.com/StephenZawatski" target="_blank">GitHub</a>
     </div>
   </footer>
-
+ 
 </body>
 </html>

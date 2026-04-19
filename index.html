@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stephen Zawatski | CS Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --surface2: #1a1a24;
+      --border: #2a2a3a;
+      --accent: #c8a96e;
+      --accent2: #7c9cff;
+      --text: #e8e8f0;
+      --muted: #7a7a9a;
+      --green: #6fcf97;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NOISE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.25rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-glow {
+      position: absolute;
+      width: 800px;
+      height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 169, 110, 0.06) 0%, transparent 70%);
+      top: -200px;
+      right: -200px;
+      pointer-events: none;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 3rem 5rem 6rem;
+    }
+
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 3rem;
+      line-height: 1.8;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0a0a0f;
+      padding: 0.85rem 2rem;
+      border-radius: 2px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover { opacity: 0.85; }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.85rem 2rem;
+      border-radius: 2px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-ghost:hover { border-color: var(--muted); color: var(--text); }
+
+    .hero-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5rem 4rem;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .hero-card-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-row:last-child { border-bottom: none; }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+
+    /* MAIN SECTIONS */
+    section {
+      padding: 6rem 6rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 4rem;
+    }
+
+    /* SELF ASSESSMENT */
+    .assessment-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 3rem;
+    }
+
+    .assessment-text p {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+      line-height: 1.9;
+    }
+
+    .assessment-text p strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .skills-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .skill-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 1.25rem 1.5rem;
+    }
+
+    .skill-block h4 {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-block p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ARTIFACTS */
+    #artifacts {
+      background: var(--surface);
+      max-width: 100%;
+      padding: 6rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    #artifacts > * {
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .artifacts-intro {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+    }
+
+    .artifacts-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .artifact-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+    }
+
+    .artifact-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .artifact-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      margin-bottom: 1rem;
+    }
+
+    .artifact-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .artifact-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .artifact-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent2);
+      border: 1px solid rgba(124, 156, 255, 0.3);
+      padding: 0.25rem 0.6rem;
+      border-radius: 2px;
+      letter-spacing: 0.05em;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      color: var(--muted);
+      font-size: 1.2rem;
+      transition: color 0.2s;
+    }
+
+    .artifact-card:hover .arrow { color: var(--accent); }
+
+    /* CODE REVIEW */
+    .code-review-block {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 3rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    .code-review-block h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .code-review-block p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .video-placeholder {
+      width: 200px;
+      height: 120px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+      text-decoration: none;
+      transition: border-color 0.2s;
+    }
+
+    .video-placeholder:hover { border-color: var(--accent); color: var(--accent); }
+
+    .play-icon {
+      width: 36px;
+      height: 36px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-family: 'DM Mono', monospace;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    /* FADE IN */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-left > * {
+      animation: fadeUp 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-left > *:nth-child(2) { animation-delay: 0.2s; }
+    .hero-left > *:nth-child(3) { animation-delay: 0.3s; }
+    .hero-left > *:nth-child(4) { animation-delay: 0.4s; }
+
+    .hero-right {
+      animation: fadeUp 0.6s ease 0.5s forwards;
+      opacity: 0;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 5rem 2rem 2rem; }
+      .hero-right { padding: 2rem; }
+      .assessment-grid { grid-template-columns: 1fr; }
+      .artifacts-grid { grid-template-columns: 1fr; }
+      nav { padding: 1.25rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 2rem; }
+      #artifacts { padding: 4rem 2rem; }
+      footer { padding: 2rem; flex-direction: column; gap: 1rem; }
+      .code-review-block { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="index.html">SZ_PORTFOLIO</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#artifacts">Artifacts</a></li>
+      <li><a href="#code-review">Code Review</a></li>
+      <li><a href="https://github.com/StephenZawatski" target="_blank">GitHub ↗</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg-glow"></div>
+    <div class="hero-left">
+      <p class="hero-tag">CS 499 &nbsp;·&nbsp; ePortfolio &nbsp;·&nbsp; SNHU 2026</p>
+      <h1>Stephen<br /><em>Zawatski</em></h1>
+      <p class="hero-desc">
+        Software engineer and computer science graduate specializing in full-stack development, 
+        TypeScript, and Angular. This portfolio demonstrates growth across software design, 
+        algorithms, and databases through the Insurance Quote Tool project.
+      </p>
+      <div class="hero-cta">
+        <a href="#artifacts" class="btn-primary">View Artifacts</a>
+        <a href="https://github.com/StephenZawatski" target="_blank" class="btn-ghost">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <p class="hero-card-title">// Portfolio Summary</p>
+        <div class="stat-row">
+          <span class="stat-label">Degree</span>
+          <span class="stat-value">B.S. Computer Science</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Concentration</span>
+          <span class="stat-value">Software Engineering</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Institution</span>
+          <span class="stat-value">SNHU</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Primary Stack</span>
+          <span class="stat-value">Angular / TypeScript</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Artifact</span>
+          <span class="stat-value">Insurance Quote Tool</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Enhancements</span>
+          <span class="stat-value">3 Categories</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFESSIONAL SELF-ASSESSMENT -->
+  <section id="about">
+    <p class="section-label">01 &nbsp;/&nbsp; Professional Self-Assessment</p>
+    <div class="section-divider"></div>
+    <h2>Shaping a Career<br />in Software Engineering</h2>
+
+    <div class="assessment-grid">
+      <div class="assessment-text">
+        <p>
+          My journey through SNHU's Computer Science program has been one of deliberate, 
+          hands-on growth. I came into this degree with a background as a machine operator 
+          at Ardagh Group and a determination to build something different. What the program 
+          gave me was not just technical fluency — it gave me a framework for thinking 
+          about systems, trade-offs, and the people who use the software we build.
+        </p>
+        <p>
+          <strong>Collaborating in team environments</strong> was a theme that emerged early. 
+          In CS 250 (Software Development Lifecycle), I worked through Agile sprint simulations 
+          that showed me how communication breakdowns are always the root cause of project failures — 
+          not technical ones. I carried that into every subsequent project, writing code that 
+          others could actually read and modify.
+        </p>
+        <p>
+          <strong>Communicating with stakeholders</strong> became practical in courses like 
+          CS 465, where I produced a full Software Design Document for the Travlr Getaways 
+          full-stack platform — UML diagrams, API contracts, and architecture rationale written 
+          for non-technical audiences. Writing clearly for mixed audiences is now a core part 
+          of how I approach documentation.
+        </p>
+        <p>
+          <strong>Data structures and algorithms</strong> clicked for me during CS 260, where 
+          I implemented sorting and search algorithms from scratch. My CS 370 project — a pirate 
+          intelligent agent using deep Q-learning — pushed that further into neural network 
+          territory. Understanding how to pick the right data structure for a given problem 
+          is something I now think about automatically.
+        </p>
+        <p>
+          <strong>Software engineering and databases</strong> are where I have invested the most 
+          time. My CS 340 dashboard project introduced me to MongoDB and the Dash framework, 
+          connecting a live NoSQL backend to an interactive Python web UI. That foundation 
+          directly informed how I architected the Insurance Quote Tool — separating concerns, 
+          keeping business logic in services, and designing clean data models.
+        </p>
+        <p>
+          <strong>Security</strong> became a genuine mindset after CS 405 and CS 410. Writing 
+          buffer overflow exploits and then patching them taught me that security is not a 
+          feature you add at the end — it is a constraint you design around from the beginning. 
+          In the Insurance Quote Tool, that shows up in input validation, sanitization, and 
+          careful handling of user data.
+        </p>
+        <p>
+          The artifact I chose for this capstone — the Insurance Quote Tool — represents the 
+          fullest picture of where I am as an engineer. It is a real application I built 
+          from scratch using Angular 17, TypeScript, RxJS, Reactive Forms, and Tailwind CSS, 
+          deployed on Vercel. The three enhancements I made for this portfolio push it further 
+          in each of the core CS competency areas: redesigning the architecture for clarity 
+          and extensibility, improving the pricing algorithm with better data structures, and 
+          replacing localStorage with a proper database-backed API layer. Together they tell 
+          a complete story of a developer who understands the full stack.
+        </p>
+      </div>
+
+      <div class="skills-sidebar">
+        <div class="skill-block">
+          <h4>Collaboration</h4>
+          <p>Agile/Scrum methodology, code reviews, documentation practices, and communicating technical decisions to non-technical stakeholders.</p>
+        </div>
+        <div class="skill-block">
+          <h4>Communication</h4>
+          <p>Software design documents, UML diagrams, API documentation, operator training manuals, and stakeholder-facing technical writing.</p>
+        </div>
+        <div class="skill-block">
+          <h4>Algorithms & Data Structures</h4>
+          <p>Sorting, searching, graph traversal, deep Q-learning, and algorithm complexity analysis applied across CS 260, CS 370, and independent projects.</p>
+        </div>
+        <div class="skill-block">
+          <h4>Software Engineering</h4>
+          <p>Angular 17, TypeScript, RxJS, Reactive Forms, component architecture, service layer design, and deployment on Vercel.</p>
+        </div>
+        <div class="skill-block">
+          <h4>Databases</h4>
+          <p>MongoDB aggregation pipelines, CRUD module design, JSON Server prototyping, and REST API integration patterns.</p>
+        </div>
+        <div class="skill-block">
+          <h4>Security</h4>
+          <p>Secure coding principles, input validation, buffer overflow mitigation, static analysis, and security-first design mindset developed in CS 405 and CS 410.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTIFACTS -->
+  <div id="artifacts">
+    <div class="artifacts-intro">
+      <p class="section-label">02 &nbsp;/&nbsp; Artifacts & Enhancements</p>
+      <div class="section-divider"></div>
+      <h2>Three Enhancements,<br />One Cohesive Project</h2>
+      <p style="color: var(--muted); max-width: 620px; margin-top: 1rem; font-size: 0.95rem; line-height: 1.9;">
+        All three enhancements target the Insurance Quote Tool — an Angular 17 insurance 
+        premium calculator I built from the ground up. Each enhancement demonstrates mastery 
+        in a separate CS competency area while building on the same codebase.
+      </p>
+    </div>
+
+    <div class="artifacts-grid">
+      <a href="enhancement1.html" class="artifact-card">
+        <span class="arrow">→</span>
+        <p class="artifact-num">Enhancement 01 &nbsp;/&nbsp; Software Design & Engineering</p>
+        <h3>Architectural Refactor</h3>
+        <p>Decomposed a monolithic quote form component into a modular, maintainable architecture using Angular standalone components and a shared service layer.</p>
+        <div class="artifact-tags">
+          <span class="tag">Angular 17</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Component Design</span>
+        </div>
+      </a>
+
+      <a href="enhancement2.html" class="artifact-card">
+        <span class="arrow">→</span>
+        <p class="artifact-num">Enhancement 02 &nbsp;/&nbsp; Algorithms & Data Structures</p>
+        <h3>Pricing Algorithm</h3>
+        <p>Rewrote the quote calculation engine using a structured risk-factor map and a cascading multiplier pipeline, replacing brittle if/switch logic with a maintainable data-driven approach.</p>
+        <div class="artifact-tags">
+          <span class="tag">Algorithm Design</span>
+          <span class="tag">Risk Modeling</span>
+          <span class="tag">TypeScript</span>
+        </div>
+      </a>
+
+      <a href="enhancement3.html" class="artifact-card">
+        <span class="arrow">→</span>
+        <p class="artifact-num">Enhancement 03 &nbsp;/&nbsp; Databases</p>
+        <h3>Database Integration</h3>
+        <p>Replaced browser localStorage with a JSON Server REST API backend, adding a proper data access layer, error handling, and support for server-side filtering and sorting of saved quotes.</p>
+        <div class="artifact-tags">
+          <span class="tag">REST API</span>
+          <span class="tag">JSON Server</span>
+          <span class="tag">RxJS</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- CODE REVIEW -->
+  <section id="code-review">
+    <p class="section-label">03 &nbsp;/&nbsp; Code Review</p>
+    <div class="section-divider"></div>
+    <h2>Informal Code Review</h2>
+    <div class="code-review-block">
+      <div>
+        <h3>Walkthrough &amp; Enhancement Plan</h3>
+        <p>
+          This code review covers the Insurance Quote Tool's existing functionality before 
+          enhancements, identifies areas for improvement in structure, security, efficiency, 
+          and testability, and presents a detailed walkthrough of planned enhancements across 
+          all three CS competency categories. Produced as a screencast walkthrough targeting 
+          a peer/manager audience.
+        </p>
+        <br />
+        <p style="font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--accent);">
+          Topics covered: Component architecture · Pricing algorithm analysis · Data persistence review · Security considerations · Enhancement roadmap
+        </p>
+      </div>
+      <a href="#" class="video-placeholder" target="_blank">
+        <div class="play-icon">▶</div>
+        VIEW VIDEO
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 &nbsp;·&nbsp; Stephen Zawatski &nbsp;·&nbsp; CS 499 ePortfolio</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="enhancement1.html">E1</a>
+      <a href="enhancement2.html">E2</a>
+      <a href="enhancement3.html">E3</a>
+      <a href="https://github.com/StephenZawatski" target="_blank">GitHub</a>
+    </div>
+  </footer>
+
+</body>
+</html>

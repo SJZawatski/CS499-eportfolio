@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enhancement 3 · Databases | Stephen Zawatski</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --surface2: #1a1a24;
+      --border: #2a2a3a;
+      --accent: #c8a96e;
+      --accent2: #7c9cff;
+      --text: #e8e8f0;
+      --muted: #7a7a9a;
+      --green: #6fcf97;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+    body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 999; opacity: 0.4; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1.25rem 3rem; display: flex; justify-content: space-between; align-items: center; background: rgba(10, 10, 15, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-logo { font-family: 'DM Mono', monospace; font-size: 0.85rem; color: var(--accent); letter-spacing: 0.1em; text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.05em; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .page-header { padding: 8rem 6rem 4rem; border-bottom: 1px solid var(--border); background: var(--surface); }
+    .breadcrumb { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 2rem; }
+    .breadcrumb a { color: var(--muted); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .enhancement-badge { display: inline-block; font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--green); border: 1px solid var(--green); padding: 0.3rem 0.8rem; letter-spacing: 0.15em; margin-bottom: 1.5rem; }
+    h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2.5rem, 4vw, 4rem); line-height: 1.1; margin-bottom: 1rem; }
+    .header-desc { color: var(--muted); font-size: 1rem; max-width: 600px; line-height: 1.8; }
+    .content-wrap { max-width: 900px; margin: 0 auto; padding: 5rem 2rem; }
+    .artifact-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 4rem; }
+    .meta-cell { background: var(--surface); padding: 1.25rem 1.5rem; }
+    .meta-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .meta-value { font-size: 0.85rem; color: var(--text); }
+    h2 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; margin-bottom: 1rem; margin-top: 3rem; color: var(--text); }
+    h2:first-of-type { margin-top: 0; }
+    p { color: var(--muted); font-size: 0.95rem; line-height: 1.9; margin-bottom: 1.25rem; }
+    p strong { color: var(--text); font-weight: 500; }
+    .code-block { background: var(--surface2); border: 1px solid var(--border); border-left: 3px solid var(--green); padding: 1.5rem 2rem; margin: 2rem 0; overflow-x: auto; }
+    .code-block pre { font-family: 'DM Mono', monospace; font-size: 0.78rem; color: var(--text); line-height: 1.7; white-space: pre; }
+    .code-comment { color: var(--muted); }
+    .code-keyword { color: var(--accent); }
+    .code-type { color: var(--accent2); }
+    .code-string { color: var(--green); }
+    .callout { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--green); padding: 1.5rem 2rem; margin: 2rem 0; }
+    .callout-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--green); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .callout p { margin: 0; }
+    .arch-diagram { background: var(--surface); border: 1px solid var(--border); padding: 2rem; margin: 2rem 0; }
+    .arch-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem; }
+    .arch-row:last-child { margin-bottom: 0; }
+    .arch-box { background: var(--surface2); border: 1px solid var(--border); padding: 0.6rem 1rem; font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--text); white-space: nowrap; }
+    .arch-arrow { color: var(--muted); font-size: 0.8rem; flex-shrink: 0; }
+    .arch-note { font-size: 0.75rem; color: var(--muted); font-family: 'DM Mono', monospace; }
+    .before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2rem 0; }
+    .before-after-card { background: var(--surface); border: 1px solid var(--border); padding: 1.5rem; }
+    .ba-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem; }
+    .ba-label.before { color: #e07070; }
+    .ba-label.after { color: var(--green); }
+    .before-after-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .before-after-card li { font-size: 0.82rem; color: var(--muted); padding-left: 1rem; position: relative; }
+    .before-after-card li::before { content: '–'; position: absolute; left: 0; color: var(--border); }
+    .outcome-list { list-style: none; margin: 1.5rem 0; }
+    .outcome-list li { display: flex; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; color: var(--muted); }
+    .outcome-list li:last-child { border-bottom: none; }
+    .outcome-check { color: var(--green); font-family: 'DM Mono', monospace; font-size: 0.8rem; flex-shrink: 0; padding-top: 0.1rem; }
+    .nav-bottom { display: flex; justify-content: space-between; align-items: center; padding: 2rem 0; border-top: 1px solid var(--border); margin-top: 4rem; }
+    .nav-bottom a { color: var(--muted); text-decoration: none; font-family: 'DM Mono', monospace; font-size: 0.8rem; transition: color 0.2s; }
+    .nav-bottom a:hover { color: var(--accent); }
+    @media (max-width: 768px) { nav { padding: 1.25rem 1.5rem; } .nav-links { display: none; } .page-header { padding: 7rem 1.5rem 3rem; } .artifact-meta { grid-template-columns: 1fr 1fr; } .before-after { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="index.html">SZ_PORTFOLIO</a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#artifacts">Artifacts</a></li>
+      <li><a href="index.html#code-review">Code Review</a></li>
+      <li><a href="https://github.com/StephenZawatski" target="_blank">GitHub ↗</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <p class="breadcrumb"><a href="index.html">Portfolio</a> &nbsp;/&nbsp; Enhancement 03</p>
+    <div class="enhancement-badge">DATABASES</div>
+    <h1>Database<br />Integration</h1>
+    <p class="header-desc">
+      Replacing browser localStorage with a JSON Server REST API backend and building 
+      a proper data access layer with error handling, server-side filtering, and a 
+      clear separation between data and presentation.
+    </p>
+  </div>
+
+  <div class="content-wrap">
+
+    <div class="artifact-meta">
+      <div class="meta-cell"><p class="meta-label">Artifact</p><p class="meta-value">Insurance Quote Tool</p></div>
+      <div class="meta-cell"><p class="meta-label">Technology</p><p class="meta-value">JSON Server / REST / RxJS</p></div>
+      <div class="meta-cell"><p class="meta-label">Category</p><p class="meta-value">Databases</p></div>
+      <div class="meta-cell"><p class="meta-label">Pattern</p><p class="meta-value">Repository / Data Access Layer</p></div>
+    </div>
+
+    <h2>Artifact Description</h2>
+    <p>
+      In the original Insurance Quote Tool, all data persistence was handled through the 
+      browser's <code style="font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--accent2)">localStorage</code> 
+      API. The <code style="font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--accent2)">QuoteService</code> 
+      read and wrote quotes directly to localStorage using 
+      <code style="font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--accent2)">JSON.parse</code> 
+      and <code style="font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--accent2)">JSON.stringify</code>, 
+      and the <code style="font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--accent2)">SavedQuotes</code> 
+      component bypassed the service entirely to delete quotes by calling localStorage directly. 
+      The project also included a <code style="font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--accent2)">db.json</code> 
+      file with sample quote data — clear evidence that a proper database backend was always 
+      part of the design intent but never fully implemented.
+    </p>
+    <p>
+      This approach had several compounding problems: data was device-local and lost on 
+      browser clear, there was no real separation between the data layer and the service layer, 
+      error handling was shallow, and there was no capability for server-side filtering, 
+      sorting, or pagination — all features that matter at production scale.
+    </p>
+
+    <h2>Enhancement: JSON Server REST API + Data Access Layer</h2>
+    <p>
+      The enhancement replaced localStorage with a 
+      <strong>JSON Server REST API</strong> — a lightweight Node.js backend that exposes the 
+      existing <code style="font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--accent2)">db.json</code> 
+      file as a fully functional REST API supporting GET, POST, PUT, PATCH, and DELETE operations. 
+      This is appropriate for a portfolio project and directly mirrors the pattern used with 
+      real database backends like MongoDB or PostgreSQL.
+    </p>
+    <p>
+      Alongside the backend integration, a dedicated 
+      <strong>QuoteApiService</strong> was introduced as a data access layer. This service 
+      uses Angular's <code style="font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--accent2)">HttpClient</code> 
+      and wraps all API calls in RxJS operators for retry logic, error transformation, and 
+      response mapping. The <code style="font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--accent2)">QuoteService</code> 
+      now depends on this API service rather than touching storage directly, and the 
+      <code style="font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--accent2)">SavedQuotes</code> 
+      component's rogue localStorage call was removed and replaced with a service call.
+    </p>
+
+    <div class="before-after">
+      <div class="before-after-card">
+        <p class="ba-label before">Before: localStorage</p>
+        <ul>
+          <li>Data stored in browser only — device-local</li>
+          <li>Lost on browser clear or private mode</li>
+          <li>SavedQuotes bypassed service for deletion</li>
+          <li>No filtering, sorting, or pagination possible</li>
+          <li>No real error handling — silent JSON.parse failures</li>
+          <li>Cannot be accessed from multiple devices</li>
+        </ul>
+      </div>
+      <div class="before-after-card">
+        <p class="ba-label after">After: REST API + DAL</p>
+        <ul>
+          <li>JSON Server REST API over db.json</li>
+          <li>Data persists across sessions and devices</li>
+          <li>All data access routes through QuoteApiService</li>
+          <li>Server-side filtering via query params</li>
+          <li>RxJS catchError + retry() for resilience</li>
+          <li>Switchable to MongoDB/PostgreSQL backend</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Architecture: Data Layer</h2>
+    <div class="arch-diagram">
+      <div class="arch-row">
+        <div class="arch-box">Angular Components</div>
+        <span class="arch-arrow">→</span>
+        <div class="arch-box">QuoteService</div>
+        <span class="arch-arrow">→</span>
+        <div class="arch-box">QuoteApiService (DAL)</div>
+        <span class="arch-arrow">→</span>
+        <div class="arch-box">HttpClient</div>
+        <span class="arch-arrow">→</span>
+        <div class="arch-box">JSON Server API</div>
+        <span class="arch-arrow">→</span>
+        <div class="arch-box">db.json</div>
+      </div>
+      <p style="margin-top:1rem;font-size:0.75rem;font-family:'DM Mono',monospace;color:var(--muted);">
+        // Separation: Components talk to QuoteService → QuoteService talks to QuoteApiService → QuoteApiService owns all HTTP
+      </p>
+    </div>
+
+    <h2>Code Sample: Data Access Layer</h2>
+    <div class="code-block">
+      <pre><span class="code-comment">// QuoteApiService — dedicated data access layer</span>
+<span class="code-keyword">@Injectable</span>({ providedIn: <span class="code-string">'root'</span> })
+<span class="code-keyword">export class</span> <span class="code-type">QuoteApiService</span> {
+  <span class="code-keyword">private</span> apiUrl = <span class="code-string">'http://localhost:3000/quotes'</span>;
+
+  <span class="code-keyword">constructor</span>(<span class="code-keyword">private</span> http: <span class="code-type">HttpClient</span>) {}
+
+  <span class="code-comment">// GET all quotes with optional filter params</span>
+  getQuotes(filters?: <span class="code-type">Partial</span>&lt;<span class="code-type">QuoteData</span>&gt;): <span class="code-type">Observable</span>&lt;<span class="code-type">QuoteResult</span>[]&gt; {
+    <span class="code-keyword">let</span> params = <span class="code-keyword">new</span> <span class="code-type">HttpParams</span>();
+    <span class="code-keyword">if</span> (filters?.vehicleType) {
+      params = params.set(<span class="code-string">'vehicleType'</span>, filters.vehicleType);
+    }
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>.http.get&lt;<span class="code-type">QuoteResult</span>[]&gt;(<span class="code-keyword">this</span>.apiUrl, { params })
+      .pipe(
+        retry(2),            <span class="code-comment">// Retry failed requests twice</span>
+        catchError(<span class="code-keyword">this</span>.handleError)
+      );
+  }
+
+  <span class="code-comment">// POST new quote — replaces localStorage.setItem()</span>
+  saveQuote(quote: <span class="code-type">QuoteResult</span>): <span class="code-type">Observable</span>&lt;<span class="code-type">QuoteResult</span>&gt; {
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>.http.post&lt;<span class="code-type">QuoteResult</span>&gt;(<span class="code-keyword">this</span>.apiUrl, quote)
+      .pipe(catchError(<span class="code-keyword">this</span>.handleError));
+  }
+
+  <span class="code-comment">// DELETE quote — replaces SavedQuotes' rogue localStorage call</span>
+  deleteQuote(id: <span class="code-type">string</span>): <span class="code-type">Observable</span>&lt;<span class="code-type">void</span>&gt; {
+    <span class="code-keyword">return</span> <span class="code-keyword">this</span>.http.delete&lt;<span class="code-type">void</span>&gt;(`${<span class="code-keyword">this</span>.apiUrl}/${id}`)
+      .pipe(catchError(<span class="code-keyword">this</span>.handleError));
+  }
+
+  <span class="code-comment">// Centralized error handler — transforms HTTP errors to user-friendly messages</span>
+  <span class="code-keyword">private</span> handleError(error: <span class="code-type">HttpErrorResponse</span>) {
+    <span class="code-keyword">const</span> message = error.status === 0
+      ? <span class="code-string">'Network error — check your connection'</span>
+      : `Server error ${error.status}: ${error.message}`;
+    <span class="code-keyword">return</span> throwError(() => <span class="code-keyword">new</span> <span class="code-type">Error</span>(message));
+  }
+}</pre>
+    </div>
+
+    <div class="callout">
+      <p class="callout-label">Security Note</p>
+      <p>
+        The migration to HTTP also introduced a cross-cutting security concern: CORS policy. 
+        JSON Server is configured with appropriate CORS headers for local development, and the 
+        API URL is externalized to the Angular environment files (<code style="font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--accent2)">environment.ts</code> 
+        vs <code style="font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--accent2)">environment.prod.ts</code>) 
+        so that the production build points to a real backend without code changes. This 
+        reflects security-conscious configuration management.
+      </p>
+    </div>
+
+    <h2>db.json: The Data Schema</h2>
+    <p>
+      The project already included a <code style="font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--accent2)">db.json</code> 
+      file with four sample quotes, demonstrating that the original design anticipated a 
+      backend data store. The enhancement formalized this file as the actual data source 
+      and extended the schema to match the full <code style="font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--accent2)">QuoteResult</code> 
+      interface — adding the complete <code style="font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--accent2)">data</code> 
+      object, calculated <code style="font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--accent2)">quote</code> 
+      amount, and ISO <code style="font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--accent2)">date</code> timestamp.
+    </p>
+
+    <h2>Reflection: What I Learned</h2>
+    <p>
+      This enhancement forced me to think seriously about what a "database layer" actually 
+      means in a frontend Angular application. It is easy to dismiss localStorage as 
+      "just a storage mechanism" and treat HTTP calls as the same thing with a different 
+      destination. But the act of introducing a dedicated <code style="font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--accent2)">QuoteApiService</code> 
+      as a data access layer made the distinction concrete: <em>business logic belongs in QuoteService, 
+      transport concerns belong in the API service, and components should know nothing about either.</em>
+    </p>
+    <p>
+      The trickiest part of the enhancement was the <code style="font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--accent2)">SavedQuotes</code> 
+      component's deletion logic. In the original code, the component called localStorage 
+      directly without going through the service — a clear violation of the single-responsibility 
+      principle. Fixing it required more than moving the code: it required adding a 
+      <code style="font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--accent2)">deleteQuote()</code> 
+      method to <code style="font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--accent2)">QuoteService</code>, 
+      which then called the API service, which called the HTTP client. Threading that 
+      dependency chain correctly required understanding Angular's DI system at a practical depth.
+    </p>
+    <p>
+      I also learned to think about error states as first-class UI concerns. The original 
+      error handling was shallow — a catch block that set an error boolean and showed a 
+      generic message. The refactored version distinguishes between network errors 
+      (server unreachable) and application errors (404, 422), and the UI reflects both 
+      with appropriately specific messaging.
+    </p>
+
+    <h2>Course Outcomes Addressed</h2>
+    <ul class="outcome-list">
+      <li>
+        <span class="outcome-check">[✓]</span>
+        <span><strong style="color:var(--text)">Use well-founded techniques, skills, and tools to accomplish industry-specific goals</strong> — REST API integration with HttpClient, RxJS retry/catchError operators, and the Repository pattern are all industry-standard database access patterns in Angular applications.</span>
+      </li>
+      <li>
+        <span class="outcome-check">[✓]</span>
+        <span><strong style="color:var(--text)">Design computing solutions managing trade-offs in design choices</strong> — The choice of JSON Server over a real database (MongoDB/PostgreSQL) was an explicit trade-off: development speed and portability vs production readiness. The architecture is designed to swap backends with minimal code change.</span>
+      </li>
+      <li>
+        <span class="outcome-check">[✓]</span>
+        <span><strong style="color:var(--text)">Develop a security mindset</strong> — Environment-based API URL configuration, CORS policy consideration, and elimination of client-side data exposure via localStorage reflect security-aware database integration design.</span>
+      </li>
+      <li>
+        <span class="outcome-check">[✓]</span>
+        <span><strong style="color:var(--text)">Employ strategies for building collaborative environments</strong> — The data access layer pattern enables team development: backend and frontend developers can work independently against a shared API contract, a core real-world collaboration strategy.</span>
+      </li>
+    </ul>
+
+    <div class="nav-bottom">
+      <a href="enhancement2.html">← Enhancement 02: Algorithms</a>
+      <a href="index.html">Back to Portfolio →</a>
+    </div>
+
+  </div>
+
+  <footer style="border-top: 1px solid var(--border); padding: 2rem 6rem; display: flex; justify-content: space-between;">
+    <p style="font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--muted);">© 2026 Stephen Zawatski</p>
+    <div style="display:flex;gap:2rem;">
+      <a href="index.html" style="color:var(--muted);text-decoration:none;font-family:'DM Mono',monospace;font-size:0.75rem;">Home</a>
+      <a href="enhancement1.html" style="color:var(--muted);text-decoration:none;font-family:'DM Mono',monospace;font-size:0.75rem;">E1</a>
+      <a href="enhancement2.html" style="color:var(--muted);text-decoration:none;font-family:'DM Mono',monospace;font-size:0.75rem;">E2</a>
+    </div>
+  </footer>
+
+</body>
+</html>
